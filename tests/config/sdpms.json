@@ -1,0 +1,24 @@
+{
+  "nodes": [
+    { "node_id": 1, "host": "127.0.0.1", "port": 10001,
+      "certfile": "certs/node1_cert.pem", "keyfile": "certs/node1_key.pem" },
+    { "node_id": 2, "host": "127.0.0.1", "port": 10002,
+      "certfile": "certs/node2_cert.pem", "keyfile": "certs/node2_key.pem" },
+    { "node_id": 3, "host": "127.0.0.1", "port": 10003,
+      "certfile": "certs/node3_cert.pem", "keyfile": "certs/node3_key.pem" }
+  ],
+  "ca_certfile": "certs/ca_cert.pem",
+  "raft": {
+    "election_timeout_min_s": 1.5,
+    "election_timeout_max_s": 3.0,
+    "heartbeat_interval_s":   0.5
+  },
+  "security": {
+    "min_tls_version": "TLSv1.2",
+    "require_client_cert": true,
+    "key_exchange": "X25519-ECDH",
+    "symmetric_cipher": "AES-256-GCM",
+    "signing": "Ed25519",
+    "anti_replay": "monotonic_sequence"
+  }
+}
